@@ -1,0 +1,76 @@
+{
+  "dataset": "Avito Context Ad Clicks (rel-avito, SearchStream ObjectType=3)",
+  "split_meta": {
+    "total_contextual_impressions": 4315120,
+    "history_impressions": 1396362,
+    "train_rows": 1783840,
+    "val_rows": 563143,
+    "test_rows": 571775,
+    "train_ctr": 0.005835725177145932,
+    "val_ctr": 0.006648400139928934,
+    "test_ctr": 0.0067194263477766605,
+    "sql_feature_build_sec": 5.53
+  },
+  "best_iteration": 133,
+  "train_time_sec": 16.34,
+  "serve_parity_max_diff": 0.0,
+  "models": {
+    "hist_ctr_heuristic": {
+      "roc_auc": 0.63663,
+      "pr_auc": 0.01039,
+      "log_loss": 0.04446,
+      "brier_score": 0.006945,
+      "ece": 0.006311,
+      "ndcg_at_3_debiased": 0.86968,
+      "mrr_debiased": 0.82344,
+      "n_ranked_searches": 3033
+    },
+    "logistic_regression": {
+      "roc_auc": 0.70799,
+      "pr_auc": 0.02035,
+      "log_loss": 0.03849,
+      "brier_score": 0.006678,
+      "ece": 0.000534,
+      "ndcg_at_3_debiased": 0.86651,
+      "mrr_debiased": 0.81916,
+      "n_ranked_searches": 3033
+    },
+    "lightgbm_raw": {
+      "roc_auc": 0.74532,
+      "pr_auc": 0.02723,
+      "log_loss": 0.03737,
+      "brier_score": 0.00661,
+      "ece": 0.000575,
+      "ndcg_at_3_debiased": 0.87661,
+      "mrr_debiased": 0.83284,
+      "n_ranked_searches": 3033
+    },
+    "lightgbm_calibrated": {
+      "roc_auc": 0.74492,
+      "pr_auc": 0.02578,
+      "log_loss": 0.03737,
+      "brier_score": 0.006609,
+      "ece": 0.000482,
+      "ndcg_at_3_debiased": 0.87673,
+      "mrr_debiased": 0.833,
+      "n_ranked_searches": 3033
+    }
+  },
+  "improvements": {
+    "raw_roc_auc_gain_vs_lr_pp": 3.73,
+    "raw_roc_auc_gain_vs_heur_pp": 10.87,
+    "raw_pr_auc_rel_gain_vs_lr_pct": 33.81,
+    "cal_logloss_rel_reduction_vs_lr_pct": 2.91,
+    "ece_rel_reduction_by_calibration_pct": 16.17,
+    "raw_ndcg3_debiased_gain_vs_lr_pp": 1.01,
+    "raw_ndcg3_debiased_gain_vs_heur_pp": 0.69
+  },
+  "latency_cpu_inprocess": {
+    "single_p50_ms": 0.2242,
+    "single_p95_ms": 0.33,
+    "single_qps": 3420.7,
+    "batch16_p50_ms": 0.2503,
+    "batch16_p95_ms": 0.3548,
+    "batch16_items_per_sec": 60393.5
+  }
+}
